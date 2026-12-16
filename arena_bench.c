@@ -1,3 +1,9 @@
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 /*
  * static-arena-c17 — Reference Artifact for ZND-10
  * Static Linear Arenas (Zero-Malloc) & <4 KiB Stack Discipline in Portable ISO C17
