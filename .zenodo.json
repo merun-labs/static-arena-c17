@@ -1,0 +1,25 @@
+{
+  "title": "static-arena-c17: Static Linear Arenas & Sub-4 KiB Stack Discipline Artifact (ZND-10)",
+  "description": "Reproducible ISO C17 artifact accompanying ZND-10 ('Static Linear Arenas (Zero-Malloc) and Sub-4 KiB Stack Discipline (__chkstk) in Deterministic ISO C17'). Implements a wraparound-safe, power-of-two aligned bump arena with O(1) frame reset and verifies the exact 4 KiB Windows x64 __chkstk stack-probe boundary via MSVC 18 dumpbin (0 probes at 3,072 B vs. call __chkstk at 4,096 B), delivering a 16.22x paired ABBA speedup (2.13 ns vs. 34.54 ns/alloc) and 5.15x tighter latency dispersion.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Morbeck, R.",
+      "affiliation": "Merun Labs, Brasília, DF, Brazil",
+      "orcid": "0009-0009-8291-4263"
+    }
+  ],
+  "keywords": [
+    "static linear arena",
+    "zero-malloc",
+    "bump allocator",
+    "stack discipline",
+    "chkstk",
+    "ISO C17",
+    "real-time determinism",
+    "microbenchmarking"
+  ],
+  "language": "eng"
+}
