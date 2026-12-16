@@ -48,3 +48,6 @@ build_msvc.bat
 ## License
 
 Code is released under the **MIT License** (`LICENSE`). Accompanying bilingual preprints (`EN` and `PT-BR`) in `paper/` and on Zenodo are licensed under **CC BY 4.0**.
+
+## v1.1.0 Dual-Silicon Update (ACM/IEEE/USENIX Standard)
+- **Dual-Silicon v1.1 Replication (Linux Intel Arrow Lake / GCC 15.2.0):** Static arena drops to **`1.03 ns/alloc`** (`2.78×` faster than glibc `tcache`, `3.20×` lower rIQR, `0 FP/DIV/CHK` via ISA Gate).
