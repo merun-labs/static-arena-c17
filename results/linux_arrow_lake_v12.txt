@@ -1,0 +1,16 @@
+=== ISA GATE v1.2 AUDIT: arena_gcc.asm ===
+Function                       |  Ins | Bytes | FP | FMA | DIV | CHK | ABI | EVEX | Gate
+cmp_dbl                        |   13 |    41 |  4 |   0 |   0 |   0 |   0 |    0 | BLOCK
+now_us                         |   21 |   105 |  5 |   0 |   0 |   0 |   0 |    0 | BLOCK
+frame_heap_malloc              |   78 |   281 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+frame_static_arena             |   55 |   189 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+stack_safe_3072b               |   29 |   130 |  0 |   0 |   0 |   0 |   0 |    0 | PASS
+stack_probe_4096b              |   30 |   141 |  0 |   0 |   0 |   1 |   0 |    0 | BLOCK
+main                           |  267 |  1344 | 68 |   0 |   0 |   0 |   7 |    0 | BLOCK
+ISA_GATE_SUMMARY file=arena_gcc.asm funcs=7 pass=3 block=4 elapsed_ms=1.08
+PARITY_OK: hash=0xfb6ae379 | arena_peak=9600 B / 16384 B | fail_closed=PASS (2/2 rejections)
+STACK_PROBES: safe3072=4944 probe4096=6592
+HEAP_MALLOC_64  : median= 0.258 us/frame ( 4.04 ns/alloc) | rIQR=5.06%
+STATIC_ARENA_64 : median= 0.081 us/frame ( 1.26 ns/alloc) | rIQR=4.36%
+ABBA_SPEEDUP    :  3.20x (rIQR=0.95%) | heap_calls_per_frame: 128 -> 0
+SINK=0x00000000

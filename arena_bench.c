@@ -12,6 +12,7 @@
  */
 #include <stdint.h>
 #include <stddef.h>
+#include <stdalign.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -60,7 +61,7 @@ static inline void arena_reset(LinearArena *a) {
 /* Fail-closed 16-byte aligned bump allocator (zero overflow, zero malloc) */
 static inline void *arena_alloc(LinearArena *a, size_t size) {
     size_t aligned = (a->offset + 15u) & ~(size_t)15u;
-    if (size > a->cap || aligned > a->cap - size) {
+    if (aligned < a->offset || size > a->cap || aligned > a->cap - size) {
         a->fail_count++;
         return NULL;
     }
@@ -140,7 +141,7 @@ static void calc_stat(double *v, int n, double *med, double *riqr) {
 }
 
 int main(void) {
-    static uint8_t arena_mem[16384];
+    static alignas(16) uint8_t arena_mem[16384];
     LinearArena arena;
     arena_init(&arena, arena_mem, sizeof(arena_mem));
 
@@ -150,7 +151,7 @@ int main(void) {
     if (h1 != h2) { fprintf(stderr, "PARITY FAIL\n"); return 1; }
 
     /* Fail-closed overflow test on tiny 64 B arena */
-    uint8_t tiny_mem[64];
+    alignas(16) uint8_t tiny_mem[64];
     LinearArena tiny;
     arena_init(&tiny, tiny_mem, sizeof(tiny_mem));
     void *ok_p = arena_alloc(&tiny, 48);
