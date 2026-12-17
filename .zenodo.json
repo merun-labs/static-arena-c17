@@ -1,6 +1,6 @@
 {
   "title": "static-arena-c17: Static Linear Arenas & Sub-4 KiB Stack Discipline Artifact (ZND-10)",
-  "description": "Reproducible ISO C17 artifact accompanying ZND-10 ('Static Linear Arenas (Zero-Malloc) and Sub-4 KiB Stack Discipline (__chkstk) in Deterministic ISO C17'). Implements a wraparound-safe, power-of-two aligned bump arena with O(1) frame reset and verifies the exact 4 KiB Windows x64 __chkstk stack-probe boundary via MSVC 18 dumpbin (0 probes at 3,072 B vs. call __chkstk at 4,096 B), delivering a 16.22x paired ABBA speedup (2.13 ns vs. 34.54 ns/alloc) and 5.15x tighter latency dispersion. Upgraded to v1.1.0 (ACM/IEEE/USENIX dual-silicon standard: bare-metal Windows 11/AMD Zen 2 + Ubuntu 26.04.1/Intel Arrow Lake).",
+  "description": "Reproducible ISO C17 artifact accompanying ZND-10 ('Static Linear Arenas (Zero-Malloc) and Sub-4 KiB Stack Discipline (__chkstk) in Deterministic ISO C17'). Implements a wraparound-safe, power-of-two aligned bump arena with O(1) frame reset and verifies the exact 4 KiB Windows x64 __chkstk stack-probe boundary via MSVC 19.50 dumpbin (0 probes at 3,072 B vs. call __chkstk at 4,096 B), delivering a 16.22x paired ABBA speedup (2.13 ns vs. 34.54 ns/alloc) and 5.15x tighter latency dispersion. Upgraded to v1.2.0 (ACM/IEEE/USENIX dual-silicon standard: bare-metal Windows 11/AMD Zen 2 + Ubuntu 26.04.1/Intel Arrow Lake).",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
@@ -22,5 +22,5 @@
     "microbenchmarking"
   ],
   "language": "eng",
-  "version": "1.1.0"
+  "version": "1.2.0"
 }

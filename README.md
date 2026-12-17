@@ -1,7 +1,7 @@
 # static-arena-c17
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25305935.svg)](https://doi.org/10.5281/zenodo.25305935)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25305934.svg)](https://doi.org/10.5281/zenodo.25305934)
 [![Standard: ISO C17](https://img.shields.io/badge/Standard-ISO%20C17-00599C.svg)]()
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0009--8291--4263-A6CE39.svg)](https://orcid.org/0009-0009-8291-4263)
 [![Bitcoin Prior Art](https://img.shields.io/badge/Bitcoin%20Block-%23980431-F7931A.svg)](proof/registrarobra/README.md)
@@ -11,7 +11,7 @@
 ## Overview
 
 A zero-dependency ISO C17 artifact addressing the dual memory trap in systems C — dynamic heap jitter (`malloc`/`free`) and implicit Windows x64 `__chkstk` guard-page stack probes (`>= 4 KiB` frames):
-1. **Static Disassembly Proof (`MSVC 18 x64 /O2`):** `stack_safe_3072b` (`36` insns) emits **`0` `__chkstk` calls**, whereas `stack_probe_4096b` (`39` insns) immediately injects `call __chkstk` at offset `0x05`.
+1. **Static Disassembly Proof (`MSVC 19.50 x64 /O2`):** `stack_safe_3072b` (`36` insns) emits **`0` `__chkstk` calls**, whereas `stack_probe_4096b` (`39` insns) immediately injects `call __chkstk` at offset `0x05`.
 2. **Fail-Closed Wraparound-Safe Arena:** verifies bit-exact parity (`0xfb6ae379`), peak working set (`9,600 B / 16,384 B`), and `2/2` fail-closed rejections (OOM + `size_t` wraparound).
 3. **16.22x Allocation Speedup & 5.15x Tighter Dispersion (`ABBA r=15`):** `10,000` frames x `64` heterogeneous allocations (`32–384 B`).
 
@@ -27,7 +27,7 @@ make test
 build_msvc.bat
 ```
 
-## Reference Results (`MSVC 18 x64 /O2`, `r = 15` ABBA, `10,000` frames x `64` allocs)
+## Reference Results (`MSVC 19.50 x64 /O2`, `r = 15` ABBA, `10,000` frames x `64` allocs)
 
 | Strategy / Symbol | Insns | `__chkstk` | Frame (`us`) | Per-Alloc (`ns`) | `rIQR` | Speedup |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -49,5 +49,5 @@ build_msvc.bat
 
 Code is released under the **MIT License** (`LICENSE`). Accompanying bilingual preprints (`EN` and `PT-BR`) in `paper/` and on Zenodo are licensed under **CC BY 4.0**.
 
-## v1.1.0 Dual-Silicon Update (ACM/IEEE/USENIX Standard)
+## v1.2.0 Dual-Silicon Update (ACM/IEEE/USENIX Standard)
 - **Dual-Silicon v1.1 Replication (Linux Intel Arrow Lake / GCC 15.2.0):** Static arena drops to **`1.03 ns/alloc`** (`2.78×` faster than glibc `tcache`, `3.20×` lower rIQR, `0 FP/DIV/CHK` via ISA Gate).

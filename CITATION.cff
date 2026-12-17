@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this artifact or methodology, please cite it as below."
 title: "static-arena-c17: Static Linear Arenas & Sub-4 KiB Stack Discipline Artifact (ZND-10)"
-version: "1.1.0"
-date-released: "2026-12-16"
+version: "1.2.0"
+date-released: "2026-12-17"
 license: MIT
 repository-code: "https://github.com/merun-labs/static-arena-c17"
-doi: "10.5281/zenodo.25305935"
+doi: "10.5281/zenodo.25305934"
 authors:
   - family-names: "Morbeck"
     given-names: "R."
